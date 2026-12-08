@@ -1,0 +1,28 @@
+# Samantha Joe Fitness website: build notes
+
+Next.js 16 + Tailwind 4, same stack and patterns as ironladyrules / yr-firearms / southern-tree-service. `pnpm dev`, `pnpm build`, `pnpm lint`, `pnpm typecheck`.
+All client facts live in `src/data/site.ts`. 60 static pages. Look (redesigned 2026-12-07 after client-side feedback that the first version was too soft): black + flame orange + bright teal on bone, Anton display type, square blocks with hard shadows, marquee ticker, blunt "at you" copy. Tokens are in `src/app/globals.css` (`--color-ember` = flame, `--color-volt` = bright teal, `--color-cream` = bone). Logo is white-on-transparent, so the header and footer are dark.
+
+## Structure
+- Utility bar (ember): Contact Us, Our Blog, Results | rotating line | Service Areas, FAQ. Main nav: Coaching (dropdown), 12-Week Challenge, Fascial Stretch, About (dropdown), Apply Now.
+- Home, Services hub + 8 service pages, /challenge (New Year challenge), About (+ Team, Credentials, Philosophy, Studio), Results, Blog (10 posts), FAQ, Apply, Contact, Service Areas hub + 23 town pages (in person within 45 km of DeMelo Fitness, else online), Privacy, Terms, Site Map.
+- Every page: unique title/description, canonical, FAQ block with newsletter box, breadcrumbs, JSON-LD, photo banner + CTA band. sitemap.xml and robots.txt generated.
+
+## Sources
+Client questionnaire (Google Doc "Samantha Joe Fitness | Website Questionnaire"), current WordPress.com site (samanthajoefitness.com: Josh DeMelo quote, Frankie Joe, 4 photos pulled from it), Drive folder "SJF" (only two NY ad videos found so far).
+
+## Needs client / follow-up before launch
+1. **Challenge Summary for Marketing** (claude.ai artifact shared in chat): not readable from here (needs sign-in). "The New Year Lock-In" name is taken from the file title in the screenshot. Confirm name, price tiers, cap, lesson day (questionnaire says Sunday for the challenge and Monday for coaching).
+2. **Price lists**: "SJF Price List" and "Maria's Price List" were links that did not come through. Pricing on the site uses the figures typed in the questionnaire (from $90/session, $60 partner, $300/mo or $999, $1,350 hybrid, $99/$150 plans, $210 workshop, $597/$497 challenge). Confirm "starting at" is okay to publish.
+3. **Photos/video**: only 4 photos (from the old site) are used. Drive "Raw Photos", "Cover Photos", "B-Roll" returned nothing. The edited NY ad (compressed to 540x960, 28 s, 17 MB with macOS `avconvert`; the 1080x1920 52 MB original is in Drive) is in `public/videos/ny-ad.mp4` with a poster, shown on home and /challenge via `AdVideo`. Copied from the Google Drive desktop folder (`~/Library/CloudStorage/GoogleDrive-.../Shared drives/Clients/SJF`). Still worth hosting on Mux/YouTube/Cloudflare Stream before launch for streaming and adaptive quality. The unedited version stays in Drive. Logos: 2 black + 2 white were "attached" to the questionnaire; only the white one was available.
+4. Forms: `ApplyForm` posts to `/api/apply` (Resend, needs `RESEND_API_KEY`, optional `APPLY_TO`/`APPLY_FROM`) and falls back to the visitor's email app. Set `GHL_FORM_ID` in `src/data/site.ts` when the GoHighLevel embed arrives and it switches automatically. Newsletter box under every FAQ opens the email app (connect to GHL).
+5. Domain: `SITE_URL` assumes www.samanthajoefitness.com. Currently WordPress.com; confirm who owns it and where it is registered.
+6. Contact: gmail address is a placeholder until samantha@samanthajoefitness.com exists. Add postal code for 275 Colborne St. No Google Business Profile yet (set one up, name = Samantha Joe Fitness).
+7. Team: Maria and Krystal bios, photos, last names, certifications. Maria's own price list.
+8. Testimonials: only Josh DeMelo's quote (from the old site) and "Jenn, challenge winner" (need written permission, photos). Sam says reviews are throughout her Instagram, so send screenshots.
+9. Service areas: London, Komoka, Arva confirmed; other towns inferred. In-person radius (45 km) is an assumption.
+10. FST pricing is "in progress"; page says ask Sam. Certification years missing.
+11. All blog and page copy is DRAFT from her questionnaire answers for Sam to review (nutrition/training advice must be hers). Privacy and Terms are drafts needing legal review.
+12. Booking/payments: she wants one platform for booking, client tracking and Stripe payments. GHL (same as NewLife) can do it. Calendly is not used.
+13. Next 16.4.4 prints a known security advisory in `build`/`dev` (blocks the first run, passes on retry). Upgrade Next before launch.
+14. Not built (not in the brief): Free Resources/calculator, articles section, client login/community, YouTube. Add if wanted.
