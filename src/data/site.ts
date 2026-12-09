@@ -25,8 +25,8 @@ export const BOOK_LABEL = 'Book a Free Call'
 export const GHL_FORM_NAME = 'Apply for Coaching'
 export const CHALLENGE_NAME = 'The New Year Lock-In' // TODO: confirm name (taken from the "Challenge Summary for Marketing" file title)
 export const CHALLENGE_START = 'January 1, 2027'
-export const CHALLENGE_PRICE = '$597'
-export const CHALLENGE_PRICE_EARLY = '$497' // launch week + current SJF clients
+export const CHALLENGE_PRICE = '$697' // regular price (Sam, Dec 2026)
+export const CHALLENGE_PRICE_EARLY = '$597' // launch price for the January 1 start
 
 export const PROMO_LINES = [
   'Strong looks different on everyone.',

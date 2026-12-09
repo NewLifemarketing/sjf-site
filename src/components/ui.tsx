@@ -130,7 +130,7 @@ export function DefaultCta() {
   return (
     <>
       <PhotoBanner />
-      <CtaBand title="Stop waiting. Become HER." text="Apply for coaching and book a free 15 to 30 minute game plan call. No pressure, no pitch.">
+      <CtaBand title="Stop waiting. Start strong." text="Apply for coaching and book a free 15 to 30 minute game plan call. No pressure, no pitch.">
         <BookButton />
         <Link href="/challenge" className="btn btn-outline text-white">See the 12-week challenge</Link>
       </CtaBand>
