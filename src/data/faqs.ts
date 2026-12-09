@@ -18,7 +18,7 @@ export const FAQ_GENERAL = [
 
 export const FAQ_CHALLENGE = [
   { q: `When does ${CHALLENGE_NAME} start?`, a: `${CHALLENGE_START}. Everyone starts together.` },
-  { q: 'How much is it?', a: '$697 CAD, with a $597 launch price for the January 1 start. Payment plans are offered and spots are capped at about 30.' },
+  { q: 'How much is it?', a: '$697 CAD, with a $597 launch price for the January 1 start, or 3 payments of $199. Spots are capped at about 30.' },
   { q: 'Is it only for women?', a: 'No. The 12-week online challenge is for men and women, coached by Sam, Maria and Krystal.' },
   { q: 'Do I need a gym?', a: 'No. You get a training program in gym or at-home versions, adjusted for any injuries or limitations.' },
   { q: 'Do I get a meal plan?', a: 'You learn to build your own. In weeks 2 and 3 you find your own calories and macros, build your own meal plan and meal swaps, and your coach reviews it. No “you have to eat this” plan is handed to you.' },

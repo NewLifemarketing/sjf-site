@@ -27,6 +27,7 @@ export const CHALLENGE_NAME = 'The New Year Lock-In' // TODO: confirm name (take
 export const CHALLENGE_START = 'January 1, 2027'
 export const CHALLENGE_PRICE = '$697' // regular price (Sam, Dec 2026)
 export const CHALLENGE_PRICE_EARLY = '$597' // launch price for the January 1 start
+export const CHALLENGE_PLAN = '3 payments of $199' // second option, same $597 total (Sam's idea)
 
 export const PROMO_LINES = [
   'Strong looks different on everyone.',

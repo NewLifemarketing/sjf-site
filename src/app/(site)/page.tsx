@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { AdVideo } from '@/components/AdVideo'
 import { DefaultCta, FaqList, JsonLd, SectionHead } from '@/components/ui'
 import { FAQ_GENERAL } from '@/data/faqs'
-import { ADDRESS, BRAND, CHALLENGE_NAME, CHALLENGE_PRICE, CHALLENGE_PRICE_EARLY, CHALLENGE_START, GYM, TESTIMONIALS } from '@/data/site'
+import { ADDRESS, BRAND, CHALLENGE_NAME, CHALLENGE_PLAN, CHALLENGE_PRICE, CHALLENGE_PRICE_EARLY, CHALLENGE_START, GYM, TESTIMONIALS } from '@/data/site'
 import { faqLd, meta } from '@/lib/seo'
 import { BookButton } from '@/components/BookButton'
 
@@ -105,7 +105,7 @@ export default function Home() {
                 <span className="mb-1 rounded-full bg-sky px-3 py-1 font-display text-xs font-extrabold uppercase tracking-wide">Save $100</span>
               </p>
             </div>
-            <p className="text-sm text-muted">Only about 30 spots.<br />Payment plans available.</p>
+            <p className="text-sm text-muted"><strong className="font-display text-base text-ink">or {CHALLENGE_PLAN}</strong><br />Only about 30 spots.</p>
           </div>
           <div className="mt-6 flex flex-wrap gap-3"><BookButton /><Link href="/challenge" className="btn btn-outline">Challenge details</Link></div>
         </div>

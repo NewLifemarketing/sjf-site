@@ -6,7 +6,7 @@ import { BookButton } from '@/components/BookButton'
 import { Countdown, StickyBookBar } from '@/components/ChallengeBits'
 import { Breadcrumbs, FaqList, JsonLd } from '@/components/ui'
 import { FAQ_CHALLENGE } from '@/data/faqs'
-import { CHALLENGE_NAME, CHALLENGE_PRICE, CHALLENGE_PRICE_EARLY, CHALLENGE_START, TESTIMONIALS } from '@/data/site'
+import { CHALLENGE_NAME, CHALLENGE_PLAN, CHALLENGE_PRICE, CHALLENGE_PRICE_EARLY, CHALLENGE_START, TESTIMONIALS } from '@/data/site'
 import { breadcrumbLd, faqLd, meta } from '@/lib/seo'
 
 export const metadata = meta(`12-Week Online Fitness Challenge for Men & Women | ${CHALLENGE_NAME}`, `A 12-week online fitness challenge starting ${CHALLENGE_START}: training (gym or home), weekly lessons, nutrition coaching, form feedback and a private community. Coached by Samantha Joe, Maria and Krystal.`, '/challenge')
@@ -65,7 +65,8 @@ function PriceCard() {
     <div className="rounded-[20px] bg-navy p-7 text-white on-dark">
       <p className="eyebrow">{CHALLENGE_NAME}</p>
       <p className="mt-3 flex items-end gap-3"><span className="font-display text-5xl font-extrabold leading-none">{PRICE_EARLY}</span><span className="pb-1 text-lg text-white/60 line-through">{PRICE}</span><span className="pb-1 text-sm text-white/80">CAD</span></p>
-      <p className="mt-3 text-sm text-white/85"><strong className="text-white">{PRICE_EARLY}</strong> launch price for the January 1 start. {PRICE} after. Payment plans available.</p>
+      <p className="mt-2 font-display text-lg font-bold text-sky">or {CHALLENGE_PLAN}</p>
+      <p className="mt-2 text-sm text-white/85"><strong className="text-white">{PRICE_EARLY}</strong> launch price for the January 1 start. {PRICE} after.</p>
       <ul className="mt-5 space-y-2 text-sm">{['Starts ' + CHALLENGE_START + ', everyone together', 'Capped at ' + SPOTS + ' spots', 'For men and women, gym or home'].map((x) => (<li key={x} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-sky" aria-hidden />{x}</li>))}</ul>
       <div className="mt-6"><Cta dark /></div>
     </div>
@@ -102,7 +103,8 @@ export default function Challenge() {
               <span className="pb-1.5 font-display text-3xl font-bold text-muted/70 line-through decoration-[#ff4d4d] decoration-[3px] sm:text-4xl">{PRICE}</span>
               <span className="pb-2 text-sm text-muted">CAD</span>
             </p>
-            <p className="mt-3 text-sm text-muted">Launch price for the January 1 start. Payment plans available.</p>
+            <p className="mt-3 font-display text-lg font-bold">or {CHALLENGE_PLAN}</p>
+            <p className="mt-1 text-sm text-muted">Launch price for the January 1 start.</p>
             <ul className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
               {['12 weeks of coached training, gym or home', 'Weekly lessons + nutrition coaching', 'Weekly check-ins, form reviews and a private community'].map((x) => (<li key={x} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-sky-deep" aria-hidden />{x}</li>))}
             </ul>
