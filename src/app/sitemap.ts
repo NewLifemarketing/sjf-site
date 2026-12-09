@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next'
+
+export const dynamic = 'force-static'
 import { AREAS } from '@/data/areas'
 import { POSTS } from '@/data/blog'
 import { SERVICES, SITE_URL } from '@/data/site'
