@@ -1,12 +1,12 @@
 'use client'
 import Script from 'next/script'
 import { useState } from 'react'
-import { EMAIL, GHL_FORM_ID, GHL_FORM_NAME, SERVICES } from '@/data/site'
+import { EMAIL, GHL_FORM_ID, GHL_FORM_NAME, PHONE, SERVICES } from '@/data/site'
 
 // If GHL_FORM_ID is set, embeds the GoHighLevel form (do not restyle, consent wording lives in GHL).
 // Otherwise a native form posts to /api/apply, which emails the studio (needs RESEND_API_KEY) and falls back to mailto.
 export function ApplyForm({ interest }: { interest?: string }) {
-  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'mailto' | 'error'>('idle')
 
   if (GHL_FORM_ID) {
     return (
@@ -29,15 +29,16 @@ export function ApplyForm({ interest }: { interest?: string }) {
       if (r.status === 503) {
         const body = `Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nInterested in: ${data.interest}\nGoal: ${data.goal}\nWhy now: ${data.why}`
         window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Coaching application')}&body=${encodeURIComponent(body)}`
-        setState('done'); return
+        setState('mailto'); return
       }
       setState('error')
     } catch { setState('error') }
   }
 
+  if (state === 'mailto') return <div className="card p-8"><p className="eyebrow">One more step</p><h3 className="mt-2 text-3xl">Hit send in your email app.</h3><p className="mt-3 text-muted">Your details are filled in, so just press send. If nothing opened, email {EMAIL} or call or text {PHONE}.</p></div>
   if (state === 'done') return <div className="card p-8"><p className="eyebrow">Thank you</p><h3 className="mt-2 text-3xl">Application received.</h3><p className="mt-3 text-muted">Sam will reach out with a few questions about your goal and why now, then book your free game plan call.</p></div>
 
-  const input = 'mt-1 w-full rounded-none border border-line bg-white px-4 py-3 text-base focus:border-ember'
+  const input = 'mt-1 w-full rounded-[10px] border border-line bg-white px-4 py-3 text-base focus:border-ember'
   return (
     <form onSubmit={onSubmit} className="card space-y-4 p-6 sm:p-8">
       <div className="absolute -left-[9999px]" aria-hidden><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
@@ -56,7 +57,7 @@ export function ApplyForm({ interest }: { interest?: string }) {
       <label className="block text-sm font-semibold">What is your main goal?<textarea name="goal" rows={3} className={input} /></label>
       <label className="block text-sm font-semibold">Why now?<textarea name="why" rows={3} className={input} /></label>
       {state === 'error' && <p role="alert" className="text-sm font-semibold text-ember-deep">Something went wrong. Please try again, or email {EMAIL}.</p>}
-      <button type="submit" disabled={state === 'sending'} className="btn btn-primary w-full">{state === 'sending' ? 'Sending…' : 'Apply for coaching'}</button>
+      <button type="submit" disabled={state === 'sending'} className="btn btn-primary w-full">{state === 'sending' ? 'Sending…' : 'Book my free call'}</button>
       <p className="text-xs text-muted">Applying leads to a free 15 to 30 minute game plan call. No pressure, no pitch.</p>
     </form>
   )

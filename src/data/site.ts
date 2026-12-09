@@ -14,13 +14,19 @@ export const ADDRESS = '275 Colborne Street, London, Ontario' // TODO: add posta
 export const HOME_BASE = 'London, Ontario'
 export const INSTAGRAM = 'https://www.instagram.com/samanthajoefitness/'
 export const SOCIAL: { name: string; href: string }[] = [
-  { name: 'Instagram', href: INSTAGRAM }, // TODO: add Facebook + YouTube URLs (old site links to both)
+  { name: 'Instagram', href: INSTAGRAM },
+  { name: 'Facebook', href: 'https://www.facebook.com/samantha.farquhar.56' }, // from the old site; TODO: confirm (personal profile, not a business page)
 ]
 // GoHighLevel form: paste the form ID here when the embed code arrives. Empty = native form that emails the studio.
-export const GHL_FORM_ID = ''
-export const GHL_FORM_NAME = 'Samantha Joe Fitness - Application Form'
+export const GHL_FORM_ID = 'nC9kqGsYZLzZqCa9JT3e' // "Apply for Coaching" in the Samantha Joe Fitness GHL sub-account
+// Every light-blue button on the site goes here. TODO: swap for the GoHighLevel booking calendar link when it exists.
+export const BOOK_HREF = '/apply'
+export const BOOK_LABEL = 'Book a Free Call'
+export const GHL_FORM_NAME = 'Apply for Coaching'
 export const CHALLENGE_NAME = 'The New Year Lock-In' // TODO: confirm name (taken from the "Challenge Summary for Marketing" file title)
 export const CHALLENGE_START = 'January 1, 2027'
+export const CHALLENGE_PRICE = '$597'
+export const CHALLENGE_PRICE_EARLY = '$497' // launch week + current SJF clients
 
 export const PROMO_LINES = [
   'Strong looks different on everyone.',
@@ -60,7 +66,7 @@ export const SERVICES: Service[] = [
     cta: 'Apply for in-person coaching',
     ctaHref: '/apply',
     image: '/images/sam-demelo.jpg',
-    pos: 'center 30%',
+    pos: 'center 28%',
     faqs: [
       { q: 'What happens in my first session?', a: 'Your first session includes a movement assessment so your program starts from how you actually move. From there we get into your first workout.' },
       { q: 'How long do clients stay?', a: 'Most of the current roster has trained with Sam for one to six years. Packages run 3 months, and many clients simply keep renewing.' },
@@ -79,8 +85,8 @@ export const SERVICES: Service[] = [
     price: '$60 per person per session',
     cta: 'Ask about partner training',
     ctaHref: '/apply',
-    image: '/images/sam-bar.jpg',
-    pos: 'center 25%',
+    image: '/images/sam-demelo.jpg',
+    pos: 'center 28%',
     faqs: [
       { q: 'Can I train with a friend or partner?', a: 'Yes. Partner and semi-private training is $60 per person per session.' },
       { q: 'Do men train here too?', a: 'Yes. Sam also coaches men one-to-one, training partners and small groups.' },
@@ -95,11 +101,11 @@ export const SERVICES: Service[] = [
     how: 'You train on your own with Sam’s program. Each Monday a lesson drops on mindset, habits, nutrition or training. You check in weekly and get personal voice note feedback, and once a month you have a 1:1 video call. Change is an identity shift, not a motivation problem, so the system does the heavy lifting.',
     includes: ['Custom training program (gym or home)', 'Nutrition plan with calorie and macro targets', 'A lesson every Monday: mindset, habits, nutrition, training', 'Weekly check-in with personal voice note feedback', 'Monthly 1:1 video call', 'Support by text and the coaching app', 'Private SJF client community', 'Pause up to 4 weeks for travel or illness'],
     cadence: '12-week coaching curriculum',
-    price: '$300 + tax per month, or $999 one-time for 12 weeks (save $200)',
+    price: '$300 + tax per month, or $999 one-time for 12 weeks', // TODO: confirm with Sam; 3 months at $300 is $900, so the old "save $200" didn't add up
     cta: 'Apply for online coaching',
     ctaHref: '/apply',
     image: '/images/sam-portrait.jpg',
-    pos: 'center 32%',
+    pos: 'center 15%',
     faqs: [
       { q: 'What if I miss a check-in?', a: 'Feedback picks up the next week. Check-ins are your responsibility, which is part of owning your habits.' },
       { q: 'Can I pause if I travel or get sick?', a: 'Yes. You can pause for up to 4 weeks total. There are no refunds, and on a payment plan you can stop future payments with notice.' },
@@ -118,8 +124,8 @@ export const SERVICES: Service[] = [
     price: '$1,350 + tax for 12 weeks',
     cta: 'Apply for hybrid coaching',
     ctaHref: '/apply',
-    image: '/images/sam-demelo.jpg',
-    pos: 'center 25%',
+    image: '/images/sam-bar.jpg',
+    pos: 'center 30%',
     faqs: [
       { q: 'What is the difference between in-person, online and hybrid?', a: 'In person, Sam coaches every session at DeMelo. Online, you train on your own with her program, weekly lessons, weekly check-ins and a monthly call. Hybrid is 6 in-person sessions plus 12 weeks online.' },
     ],
@@ -137,7 +143,7 @@ export const SERVICES: Service[] = [
     cta: 'Ask about FST',
     ctaHref: '/apply',
     image: '/images/sam-portrait.jpg',
-    pos: 'center 32%',
+    pos: 'center 15%',
     faqs: [
       { q: 'Does it hurt?', a: 'It should never cause pain. Most people find it relaxing and leave feeling lighter and looser.' },
       { q: 'Is Fascial Stretch Therapy covered by insurance?', a: 'Most extended health plans only reimburse regulated providers such as RMTs and physiotherapists, so FST from a trainer often is not claimable. Some health spending accounts are more flexible. Receipts with an HST number can be issued either way.' },
@@ -157,8 +163,8 @@ export const SERVICES: Service[] = [
     price: 'Included with coaching. Nutrition-only plan: $99 (or $150 with a training plan).',
     cta: 'Apply for coaching',
     ctaHref: '/apply',
-    image: '/images/sam-bar.jpg',
-    pos: 'center 20%',
+    image: '/images/sam-portrait.jpg',
+    pos: 'center 15%',
     faqs: [
       { q: 'Do I have to track macros?', a: 'No, but it is encouraged to learn what your body needs. You get targets and a nutrition plan, then step down from full tracking to intuitive eating. Do not want to track? Sam will teach you proper portions.' },
       { q: 'Do I have to give up foods I love, or drinking?', a: 'No. Your plan is built around foods you enjoy, and weekends and eating out are planned for. Limiting alcohol is advised for better results but not cut out.' },
@@ -177,8 +183,8 @@ export const SERVICES: Service[] = [
     price: '$99 for training or nutrition, or $150 for both',
     cta: 'Order a plan',
     ctaHref: '/apply',
-    image: '/images/sam-portrait.jpg',
-    pos: 'center 32%',
+    image: '/images/sam-bar.jpg',
+    pos: 'center 30%',
     faqs: [
       { q: 'Is a plan the same as coaching?', a: 'No. Coaching adds weekly lessons, check-ins with feedback, a monthly call and the community. A plan is the written program and/or nutrition plan only.' },
     ],
@@ -196,7 +202,7 @@ export const SERVICES: Service[] = [
     cta: 'Ask about the next round',
     ctaHref: '/contact',
     image: '/images/sam-demelo.jpg',
-    pos: 'center 55%',
+    pos: 'center 28%',
     faqs: [
       { q: 'When is the next workshop?', a: 'More rounds are planned. Contact Sam or follow @samanthajoefitness on Instagram for dates.' },
     ],
@@ -234,10 +240,11 @@ export const SPECIALTIES = [
   'Mindset and habit coaching',
 ]
 
-export const TEAM = [
+// image: null shows an initial until that coach sends a real photo (Sam's photos were standing in before).
+export const TEAM: { slug: string; name: string; role: string; image: string | null; pos: string; bio: string }[] = [
   { slug: 'samantha', name: 'Samantha Joe', role: 'Founder & Head Coach', image: '/images/sam-portrait.jpg', pos: 'center 20%', bio: 'Samantha has been in the gym for 15 years and coaching for 10. She keeps a limited roster of long-term clients and coaches the online programs.' },
-  { slug: 'maria', name: 'Maria', role: 'Personal Trainer', image: '/images/sam-demelo.jpg', pos: 'center 30%', bio: 'Maria takes on new in-person clients at DeMelo Fitness. Sam coached her through two natural bikini competition preps, peak week and a reverse diet. TODO: Maria to supply her bio, photo, certifications and last name.' },
-  { slug: 'krystal', name: 'Krystal', role: 'Personal Trainer · joining in the new year', image: '/images/sam-bar.jpg', pos: 'center 25%', bio: 'Krystal joins the SJF team in January 2027. TODO: bio, photo and certifications.' },
+  { slug: 'maria', name: 'Maria', role: 'Personal Trainer', image: null, pos: 'center', bio: 'Maria takes on new in-person clients at DeMelo Fitness. Sam coached her through two natural bikini competition preps, peak week and a reverse diet.' }, // TODO: Maria's bio, photo, certifications and last name,
+  { slug: 'krystal', name: 'Krystal', role: 'Personal Trainer · joining in the new year', image: null, pos: 'center', bio: 'Krystal joins the SJF team in January 2027.' }, // TODO: Krystal's bio, photo and certifications,
 ]
 
 export const TESTIMONIALS = [
@@ -263,7 +270,6 @@ export const NAV: NavGroup[] = [
     { label: 'Credentials', href: '/about/credentials' },
     { label: 'Philosophy', href: '/about/philosophy', desc: 'Habits over motivation' },
     { label: 'The Studio', href: '/about/studio', desc: 'DeMelo Fitness, London' },
-    { label: 'Results', href: '/results' },
   ] },
 ]
 export const UTILITY_LEFT = [{ label: 'Contact Us', href: '/contact' }, { label: 'Our Blog', href: '/blog' }, { label: 'Results', href: '/results' }]

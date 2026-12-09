@@ -3,16 +3,17 @@ import Link from 'next/link'
 import { DefaultCta, FaqList, JsonLd, PageHero } from '@/components/ui'
 import { FAQ_GENERAL } from '@/data/faqs'
 import { breadcrumbLd, faqLd, meta } from '@/lib/seo'
+import { BookButton } from '@/components/BookButton'
 
 export const metadata = meta('About Samantha Joe | Personal Trainer & Coach, London, Ontario', 'Meet Samantha Joe: 15 years in the gym, 10 coaching, ex-bodybuilder turned life-liver. CrossFit, powerlifting, bodybuilding, fascial stretch therapy and habit-first coaching.', '/about')
 
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About" title="The ex-bodybuilder turned life-liver" intro="Samantha has been in the gym for 15 years and coaching for 10. Her mission is simple: help women become their best selves without having to be perfect." crumbs={[{ name: 'About' }]} photo="/images/sam-portrait.jpg">
-        <Link href="/apply" className="btn btn-primary">Apply for coaching</Link>
+      <PageHero photo="/images/sam-frankie.jpg" photoPosition="center 28%" eyebrow="About" title="The ex-bodybuilder turned life-liver" intro="Samantha has been in the gym for 15 years and coaching for 10. Her mission is simple: help women become their best selves without having to be perfect." crumbs={[{ name: 'About' }]}>
+        <BookButton />
       </PageHero>
-      <section className="py-16"><div className="container-x grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+      <section className="sec-panel"><div className="container-x grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         <div className="prose-sjf">
           <h2>My story</h2>
           <p>I spent my 20s and early 30s in CrossFit competitions, then powerlifted through the COVID lockdowns, then moved into bodybuilding once gyms reopened. I competed as a team in various CrossFit competitions from 2014 to 2016, and placed 2nd as a Women’s Figure Athlete at the King Kong Championships in 2023.</p>
@@ -30,7 +31,7 @@ export default function About() {
           <p>Want the credentials? <Link href="/about/credentials">See them here</Link>. Or learn <Link href="/about/philosophy">how I coach</Link>.</p>
         </div>
         <div className="space-y-6">
-          <div className="relative aspect-[4/5] overflow-hidden border-[3px] border-ink shadow-[6px_6px_0_#0a0a0a] bg-ink"><Image src="/images/sam-bar.jpg" alt="Samantha Joe with a barbell" fill sizes="(min-width:1024px) 30vw, 90vw" className="object-cover" style={{ objectPosition: 'center 22%' }} /></div>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[10px] bg-ink"><Image src="/images/sam-bar.jpg" alt="Samantha Joe with a barbell" fill sizes="(min-width:1024px) 30vw, 90vw" className="object-cover" style={{ objectPosition: 'center 22%' }} /></div>
           <div className="card p-6"><p className="eyebrow">Away from the gym</p><p className="mt-2 text-sm leading-relaxed text-muted">Sam is working on developing her athleticism, blending functional training with bodybuilding, and plans to document her own transformation by starting a cut alongside the participants in the New Year challenge.</p></div>
         </div>
       </div></section>

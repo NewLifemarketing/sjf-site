@@ -18,8 +18,8 @@ const myths = [
 export default function Philosophy() {
   return (
     <>
-      <PageHero eyebrow="About" title="Habits over motivation" intro="Competitor-level knowledge without the extremes. You learn the why, so you can keep going on your own." crumbs={[{ name: 'About', href: '/about' }, { name: 'Philosophy' }]} photo="/images/sam-demelo.jpg" photoPosition="center 25%" />
-      <section className="py-16"><div className="container-x grid gap-10 lg:grid-cols-2">
+      <PageHero photo="/images/sam-portrait.jpg" photoPosition="center 15%" eyebrow="About" title="Habits over motivation" intro="Competitor-level knowledge without the extremes. You learn the why, so you can keep going on your own." crumbs={[{ name: 'About', href: '/about' }, { name: 'Philosophy' }]} />
+      <section className="sec-panel"><div className="container-x grid gap-10 lg:grid-cols-2">
         <div className="prose-sjf">
           <h2>How I coach</h2>
           <ul>

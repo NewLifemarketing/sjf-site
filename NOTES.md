@@ -1,7 +1,7 @@
 # Samantha Joe Fitness website: build notes
 
 Next.js 16 + Tailwind 4, same stack and patterns as ironladyrules / yr-firearms / southern-tree-service. `pnpm dev`, `pnpm build`, `pnpm lint`, `pnpm typecheck`.
-All client facts live in `src/data/site.ts`. 60 static pages. Look (redesigned 2026-12-07 after client-side feedback that the first version was too soft): black + flame orange + bright teal on bone, Anton display type, square blocks with hard shadows, marquee ticker, blunt "at you" copy. Tokens are in `src/app/globals.css` (`--color-ember` = flame, `--color-volt` = bright teal, `--color-cream` = bone). Logo is white-on-transparent, so the header and footer are dark.
+All client facts live in `src/data/site.ts`. 60 static pages. Look (redesigned 2026-12-09 to match the original samanthajoefitness.com): light grey page (#eee), white rounded panels, Plus Jakarta Sans headings, sky-blue buttons (#8ed1fc), navy footer (#001b40). Home page copies the old site block for block (hero with centred logo, menu under the hero, intro video + 4 offers, mission, Josh DeMelo quote, Frankie, gym tour video), then extra SEO sections in the same style. Inner page sections use `.sec-panel`. Tokens are in `src/app/globals.css` (old names `ember`/`volt`/`cream` now map to navy/sky/grey). Header logo is the white PNG with a CSS invert.
 
 ## Structure
 - Utility bar (ember): Contact Us, Our Blog, Results | rotating line | Service Areas, FAQ. Main nav: Coaching (dropdown), 12-Week Challenge, Fascial Stretch, About (dropdown), Apply Now.
@@ -24,5 +24,5 @@ Client questionnaire (Google Doc "Samantha Joe Fitness | Website Questionnaire")
 10. FST pricing is "in progress"; page says ask Sam. Certification years missing.
 11. All blog and page copy is DRAFT from her questionnaire answers for Sam to review (nutrition/training advice must be hers). Privacy and Terms are drafts needing legal review.
 12. Booking/payments: she wants one platform for booking, client tracking and Stripe payments. GHL (same as NewLife) can do it. Calendly is not used.
-13. Next 16.4.4 prints a known security advisory in `build`/`dev` (blocks the first run, passes on retry). Upgrade Next before launch.
+13. Upgraded to Next 16.5.1 + React 19.3.1 on 2026-12-09 to clear the dev overlay security advisory (`next upgrade --agent=security` fails here because it uses npm; upgrade with `pnpm add next@<v> eslint-config-next@<v>` and update the versions in `pnpm-workspace.yaml` minimumReleaseAgeExclude).
 14. Not built (not in the brief): Free Resources/calculator, articles section, client login/community, YouTube. Add if wanted.

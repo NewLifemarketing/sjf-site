@@ -17,8 +17,8 @@ export default function SiteMap() {
   ]
   return (
     <>
-      <PageHero title="Site map" eyebrow="Everything" crumbs={[{ name: 'Site Map' }]} photo="/images/sam-demelo.jpg" photoPosition="center 28%" />
-      <section className="py-16"><div className="container-x grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <PageHero photo="/images/sam-demelo.jpg" photoPosition="center 28%" title="Site map" eyebrow="Everything" crumbs={[{ name: 'Site Map' }]} />
+      <section className="sec-panel"><div className="container-x grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {cols.map(([t, links]) => (<nav key={t} aria-label={t}><p className="eyebrow">{t}</p><ul className="mt-3 space-y-2 text-sm">{links.map((l) => (<li key={l.h}><Link href={l.h} className="hover:text-ember">{l.l}</Link></li>))}</ul></nav>))}
       </div></section>
     </>

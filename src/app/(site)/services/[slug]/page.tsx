@@ -6,6 +6,7 @@ import { DefaultCta, FaqList, JsonLd, PageHero, SectionHead } from '@/components
 import { FAQ_GENERAL } from '@/data/faqs'
 import { SERVICES, TESTIMONIALS, serviceBySlug } from '@/data/site'
 import { breadcrumbLd, faqLd, meta, serviceLd } from '@/lib/seo'
+import { BookButton } from '@/components/BookButton'
 
 export const dynamicParams = false
 export function generateStaticParams() { return SERVICES.map((s) => ({ slug: s.slug })) }
@@ -27,10 +28,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <PageHero eyebrow="Services" title={s.headline} intro={s.short} crumbs={[{ name: 'Services', href: '/services' }, { name: s.name }]} photo={s.image} photoPosition={s.pos}>
-        <Link href={s.ctaHref} className="btn btn-primary">{s.cta}</Link>
+        <BookButton />
         <Link href="/faq" className="btn btn-outline text-white">Read the FAQ</Link>
       </PageHero>
-      <section className="py-16"><div className="container-x grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+      <section className="sec-panel"><div className="container-x grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         <div className="prose-sjf">
           <h2>Who it’s for</h2><p>{s.who}</p>
           <h2>How it works</h2><p>{s.how}</p>
@@ -40,12 +41,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <ul>{others.map((o) => (<li key={o.slug}><Link href={`/services/${o.slug}`}>{o.name}</Link>: {o.short}</li>))}<li><Link href="/challenge">12-Week Challenge</Link>: the New Year online challenge.</li></ul>
         </div>
         <aside className="space-y-6 lg:sticky lg:top-40 lg:self-start">
-          <div className="card p-6"><p className="eyebrow">Investment</p><p className="mt-2 font-display text-2xl font-bold">{s.price}</p><p className="mt-2 text-sm text-muted">{s.cadence}</p><Link href={s.ctaHref} className="btn btn-primary mt-4 w-full">{s.cta}</Link></div>
+          <div className="card p-6"><p className="eyebrow">Investment</p><p className="mt-2 font-display text-2xl font-bold">{s.price}</p><p className="mt-2 text-sm text-muted">{s.cadence}</p><BookButton className="mt-4 w-full" /></div>
           <div className="card p-6"><p className="eyebrow">What you get</p><ul className="mt-3 space-y-2 text-sm">{s.includes.slice(0, 5).map((x) => (<li key={x} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-ember" aria-hidden />{x}</li>))}</ul></div>
           <div className="card p-6"><p className="eyebrow">Apply first</p><p className="mt-2 text-sm text-muted">Applying leads to a free 15 to 30 minute game plan call before you choose a package.</p></div>
         </aside>
       </div></section>
-      <section className="bg-cream py-16"><div className="container-x">
+      <section className="sec-panel"><div className="container-x">
         <SectionHead eyebrow="Proof" title="In their words" />
         <figure className="mt-6 max-w-3xl"><blockquote className="text-lg leading-relaxed">“{t.quote}”</blockquote><figcaption className="mt-3 text-muted"><strong className="text-ink">{t.name}</strong>, {t.role}</figcaption></figure>
       </div></section>

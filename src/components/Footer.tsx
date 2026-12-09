@@ -1,21 +1,22 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { SocialIcon } from '@/components/Header'
 import { ADDRESS, BRAND, EMAIL, FOOTER_COLUMNS, GYM, PHONE, PHONE_HREF, SOCIAL, TAGLINE } from '@/data/site'
 
 export function Footer() {
   return (
-    <footer className="on-dark bg-ink text-white">
+    <footer className="on-dark mt-6 bg-navy text-white">
       <div className="container-x grid gap-10 py-14 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div>
-          <Image src="/images/logo-white.png" alt={`${BRAND} logo`} width={160} height={90} className="h-20 w-auto" />
-          <p className="mt-4 max-w-xs font-display text-xl font-bold uppercase text-white/90">{TAGLINE}</p>
-          <p className="mt-4 text-sm text-white/70">Personal training in London, Ontario at {GYM}, and online coaching worldwide.</p>
+          <Image src="/images/logo-white.png" alt={`${BRAND} logo`} width={439} height={186} className="h-14 w-auto" />
+          <p className="mt-4 max-w-xs font-display text-lg font-bold text-white">{TAGLINE}</p>
+          <p className="mt-3 text-sm text-white/70">Personal training in London, Ontario at {GYM}, and online coaching worldwide.</p>
           <ul className="mt-4 space-y-1 text-sm text-white/80">
             <li>{ADDRESS}</li>
-            <li><a href={PHONE_HREF} className="hover:text-ember-soft">{PHONE}</a></li>
-            <li><a href={`mailto:${EMAIL}`} className="hover:text-ember-soft">{EMAIL}</a></li>
-            {SOCIAL.map((s) => (<li key={s.name}><a href={s.href} rel="noopener noreferrer" target="_blank" className="hover:text-ember-soft">{s.name}</a></li>))}
+            <li><a href={PHONE_HREF} className="hover:text-sky">{PHONE}</a></li>
+            <li><a href={`mailto:${EMAIL}`} className="hover:text-sky">{EMAIL}</a></li>
           </ul>
+          <ul className="mt-4 flex gap-3">{SOCIAL.map((s) => (<li key={s.name}><a href={s.href} rel="noopener noreferrer" target="_blank" aria-label={`${BRAND} on ${s.name}`} className="text-white/80 hover:text-sky"><SocialIcon name={s.name} size={22} /></a></li>))}</ul>
         </div>
         {FOOTER_COLUMNS.map((c) => (
           <nav key={c.title} aria-label={c.title}>

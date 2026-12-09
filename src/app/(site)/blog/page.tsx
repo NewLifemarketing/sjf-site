@@ -9,7 +9,7 @@ export const metadata = meta('Fitness, Nutrition & Mindset Blog | Samantha Joe F
 export default function Blog() {
   return (
     <>
-      <PageHero photo="/images/sam-bar.jpg" eyebrow="The SJF blog" title="Train smarter. Eat better. Be real." intro="Straight talk on training, nutrition, mindset and mobility from Sam. New posts regularly." crumbs={[{ name: 'Blog' }]} />
+      <PageHero photo="/images/sam-bar.jpg" photoPosition="center 30%" eyebrow="The SJF blog" title="Train smarter. Eat better. Be real." intro="Straight talk on training, nutrition, mindset and mobility from Sam. New posts regularly." crumbs={[{ name: 'Blog' }]} />
       <PostIndex posts={POSTS} />
       <FaqList faqs={FAQ_BLOG} />
       <DefaultCta />

@@ -3,11 +3,12 @@ import Link from 'next/link'
 import { CtaBand, FaqList, JsonLd, PageHero } from '@/components/ui'
 import { fmtDate, type Post } from '@/data/blog'
 import { articleLd, breadcrumbLd, faqLd } from '@/lib/seo'
+import { BookButton } from '@/components/BookButton'
 
 export function PostIndex({ posts }: { posts: Post[] }) {
   const [first, ...rest] = posts
   return (
-    <section className="py-14">
+    <section className="sec-panel">
       <div className="container-x">
         <Link href={`/blog/${first.slug}`} className="card group grid overflow-hidden transition hover:border-ember lg:grid-cols-2">
           <div className="relative aspect-[16/10] lg:aspect-auto"><Image src={first.image} alt="" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" style={{ objectPosition: first.pos }} /></div>
@@ -34,7 +35,7 @@ export function PostView({ p, all }: { p: Post; all: Post[] }) {
       <article className="py-14"><div className="container-x grid gap-10 lg:grid-cols-[2fr_1fr]">
         <div>
           <p className="text-sm text-muted">By {p.author} · <time dateTime={p.date}>{fmtDate(p.date)}</time></p>
-          <div className="relative mt-4 aspect-[16/9] overflow-hidden border-[3px] border-ink shadow-[6px_6px_0_#0a0a0a]"><Image src={p.image} alt={p.title} fill sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" style={{ objectPosition: p.pos }} /></div>
+          <div className="relative mt-4 aspect-[16/9] overflow-hidden rounded-[10px]"><Image src={p.image} alt={p.title} fill sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" style={{ objectPosition: p.pos }} /></div>
           <div className="prose-sjf mt-8">
             {p.body.map((b, i) => (<section key={i}>{b.h && <h2>{b.h}</h2>}{b.p?.map((t) => (<p key={t}>{t}</p>))}{b.ul && (<ul>{b.ul.map((x) => (<li key={x}>{x}</li>))}</ul>)}{b.ol && (<ol>{b.ol.map((x) => (<li key={x}>{x}</li>))}</ol>)}</section>))}
           </div>
@@ -42,12 +43,12 @@ export function PostView({ p, all }: { p: Post; all: Post[] }) {
           <p className="mt-8"><Link href="/blog" className="font-display text-lg font-bold uppercase text-ember hover:underline">← All posts</Link></p>
         </div>
         <aside className="space-y-6 lg:sticky lg:top-40 lg:self-start">
-          <div className="card p-6"><p className="eyebrow">Work with Sam</p><p className="mt-2 text-muted">Get a plan built for your body. Apply and book a free game plan call.</p><div className="mt-4 grid gap-2"><Link href="/apply" className="btn btn-primary w-full">Apply for coaching</Link><Link href="/services" className="btn btn-dark w-full">See all services</Link></div></div>
+          <div className="card p-6"><p className="eyebrow">Work with Sam</p><p className="mt-2 text-muted">Get a plan built for your body. Apply and book a free game plan call.</p><div className="mt-4 grid gap-2"><BookButton className="w-full" /><Link href="/services" className="btn btn-dark w-full">See all services</Link></div></div>
           {related.length > 0 && (<div className="card p-6"><p className="eyebrow">Keep reading</p><ul className="mt-3 space-y-3">{related.map((r) => (<li key={r.slug}><Link href={`/blog/${r.slug}`} className="font-semibold hover:text-ember">{r.title}</Link></li>))}</ul></div>)}
         </aside>
       </div></article>
       <FaqList faqs={p.faqs} />
-      <CtaBand title="Questions? Just ask."><Link href="/contact" className="btn btn-primary">Contact Sam</Link></CtaBand>
+      <CtaBand title="Questions? Just ask."><Link href="/contact" className="btn btn-outline">Contact Sam</Link></CtaBand>
       <JsonLd data={[articleLd(p), faqLd(p.faqs), breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: p.title, path: `/blog/${p.slug}` }])]} />
     </>
   )

@@ -9,12 +9,12 @@ export const metadata = meta('Credentials | Samantha Joe Fitness, London, Ontari
 export default function Credentials() {
   return (
     <>
-      <PageHero eyebrow="About" title="Credentials & background" intro="Certified coaching knowledge with fifteen years of real training behind it." crumbs={[{ name: 'About', href: '/about' }, { name: 'Credentials' }]} photo="/images/sam-bar.jpg" photoPosition="center 22%" />
-      <section className="py-16"><div className="container-x grid gap-10 lg:grid-cols-2">
+      <PageHero photo="/images/sam-portrait.jpg" photoPosition="center 15%" eyebrow="About" title="Credentials & background" intro="Certified coaching knowledge with fifteen years of real training behind it." crumbs={[{ name: 'About', href: '/about' }, { name: 'Credentials' }]} />
+      <section className="sec-panel"><div className="container-x grid gap-10 lg:grid-cols-2">
         <div>
           <h2 className="text-4xl">Certifications</h2>
           <ul className="mt-6 space-y-4">{CREDENTIALS.map((c) => (<li key={c.n} className="card flex gap-4 p-5"><Award className="mt-1 shrink-0 text-ember" aria-hidden /><div><h3 className="text-xl">{c.n}</h3>{c.by && <p className="text-sm font-semibold text-muted">{c.by}</p>}{c.d && <p className="mt-1 text-sm text-muted">{c.d}</p>}</div></li>))}</ul>
-          <p className="mt-4 text-xs text-muted">TODO: confirm certification years with Sam.</p>
+          {/* TODO: confirm certification years with Sam. */}
         </div>
         <div>
           <h2 className="text-4xl">Specialties</h2>

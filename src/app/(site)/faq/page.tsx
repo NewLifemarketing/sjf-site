@@ -8,7 +8,7 @@ const all = [...FAQ_GENERAL, ...FAQ_CHALLENGE, ...FAQ_AREAS]
 export default function Faq() {
   return (
     <>
-      <PageHero eyebrow="FAQ" title="Questions, answered" intro="The things clients ask Sam most, with straight answers." crumbs={[{ name: 'FAQ' }]} photo="/images/sam-portrait.jpg" />
+      <PageHero photo="/images/sam-portrait.jpg" photoPosition="center 15%" eyebrow="FAQ" title="Questions, answered" intro="The things clients ask Sam most, with straight answers." crumbs={[{ name: 'FAQ' }]} />
       <FaqList faqs={all} title="Everything you wanted to ask" />
       <DefaultCta />
       <JsonLd data={[faqLd(all), breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq' }])]} />

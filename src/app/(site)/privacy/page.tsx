@@ -8,8 +8,8 @@ export const metadata = meta('Privacy Policy | Samantha Joe Fitness', 'How Saman
 export default function Privacy() {
   return (
     <>
-      <PageHero title="Privacy policy" eyebrow="Legal" crumbs={[{ name: 'Privacy' }]} photo="/images/sam-portrait.jpg" />
-      <section className="py-16"><div className="container-x prose-sjf max-w-3xl">
+      <PageHero photo="/images/sam-demelo.jpg" photoPosition="center 28%" title="Privacy policy" eyebrow="Legal" crumbs={[{ name: 'Privacy' }]} />
+      <section className="sec-panel"><div className="container-x prose-sjf max-w-3xl">
         <p>This draft policy explains how {BRAND} handles your information. It will be reviewed before launch.</p>
         <h2>What we collect</h2><p>When you apply, contact us or join our list we collect the details you give us: name, email, phone, goals and anything you choose to share. Our website may also use basic analytics and cookies.</p>
         <h2>How we use it</h2><p>To respond to your application, schedule calls and sessions, deliver coaching and send updates you asked for. We do not sell your personal information.</p>

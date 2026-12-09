@@ -4,17 +4,18 @@ import { DefaultCta, FaqList, JsonLd, PageHero } from '@/components/ui'
 import { FAQ_GENERAL } from '@/data/faqs'
 import { CHALLENGE_NAME, SERVICES } from '@/data/site'
 import { breadcrumbLd, faqLd, meta } from '@/lib/seo'
+import { BookButton } from '@/components/BookButton'
 
 export const metadata = meta('Personal Training, Online Coaching & FST in London, Ontario | Samantha Joe Fitness', 'In-person personal training in London, online coaching, hybrid coaching, partner training, nutrition coaching, fascial stretch therapy and 12-week challenges with Samantha Joe.', '/services')
 
 export default function Services() {
   return (
     <>
-      <PageHero eyebrow="Services" title="Coaching built around your life" intro="Train in person at DeMelo Fitness in London, coach online from anywhere, or do both. Every program and nutrition plan is written by Sam." crumbs={[{ name: 'Services' }]} photo="/images/sam-demelo.jpg" photoPosition="center 28%">
-        <Link href="/apply" className="btn btn-primary">Apply for coaching</Link>
+      <PageHero photo="/images/sam-bar.jpg" photoPosition="center 30%" eyebrow="Services" title="Coaching built around your life" intro="Train in person at DeMelo Fitness in London, coach online from anywhere, or do both. Every program and nutrition plan is written by Sam." crumbs={[{ name: 'Services' }]}>
+        <BookButton />
       </PageHero>
-      <section className="py-16"><div className="container-x">
-        <Link href="/challenge" className="on-dark mb-8 grid gap-4 rounded-none bg-ink p-7 text-white transition hover:-translate-y-1 sm:grid-cols-[1fr_auto] sm:items-center">
+      <section className="sec-panel"><div className="container-x">
+        <Link href="/challenge" className="on-dark mb-8 grid gap-4 rounded-[10px] bg-navy p-7 text-white transition hover:-translate-y-1 sm:grid-cols-[1fr_auto] sm:items-center">
           <div><p className="eyebrow">Starts January 1, 2027</p><h2 className="mt-2 text-3xl">12-Week Online Challenge: {CHALLENGE_NAME}</h2><p className="mt-2 text-sm text-white/80">Men and women, coached by Sam, Maria and Krystal. Weekly lessons, nutrition coaching, form feedback and a private community.</p></div>
           <span className="font-display font-bold uppercase text-ember-soft">See the challenge →</span>
         </Link>
