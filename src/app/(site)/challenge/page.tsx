@@ -11,7 +11,7 @@ import { RESULTS } from '@/data/results'
 import { CHALLENGE_NAME, CHALLENGE_PLAN, CHALLENGE_PRICE, CHALLENGE_PRICE_EARLY, CHALLENGE_START, TESTIMONIALS } from '@/data/site'
 import { breadcrumbLd, faqLd, meta } from '@/lib/seo'
 
-const TWELVE_WEEK = ['12', '13', '08', '02', '11', '17', '01', '03', '04', '07', '15', '20']
+const TWELVE_WEEK = ['02', '01', '17', '03', '07', '12'] // the 6 biggest changes from Sam's 12 picks
 const twelveWeek = TWELVE_WEEK.map((n) => RESULTS.find((r) => r.src.endsWith(`result-${n}.jpg`))!).filter(Boolean)
 
 export const metadata = meta(`12-Week Online Fitness Challenge for Men & Women | ${CHALLENGE_NAME}`, `A 12-week online fitness challenge starting ${CHALLENGE_START}: training (gym or home), weekly lessons, nutrition coaching, form feedback and a private community. Coached by Samantha Joe, Maria and Krystal.`, '/challenge')
@@ -184,7 +184,6 @@ export default function Challenge() {
       <Panel>
         <h2 className="text-center text-3xl sm:text-4xl">12 week results</h2>
         <div className="mt-6"><ResultsGallery photos={twelveWeek} limit={twelveWeek.length} /></div>
-        <p className="mt-2 text-center text-xs text-muted">Results vary with effort.</p>
         <figure className="mx-auto mt-10 max-w-3xl text-center">
           <blockquote className="text-lg leading-relaxed">“{t.quote}”</blockquote>
           <figcaption className="mt-4 font-display font-bold">{t.name}, <span className="font-normal text-muted">{t.role}</span></figcaption>
