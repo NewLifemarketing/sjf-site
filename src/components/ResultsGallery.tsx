@@ -34,11 +34,12 @@ export function ResultsGallery({ photos, limit, labels }: { photos: ResultPhoto[
           ))}
         </div>
       )}
-      <ul className={`${limit ? '' : 'mt-6'} columns-2 gap-3 md:columns-3 lg:columns-4`}>
+      {/* labels mode: even grid (photos of different shapes sit on white in equal tiles) so rows line up */}
+      <ul className={labels ? 'grid grid-cols-2 gap-3 lg:grid-cols-4' : `${limit ? '' : 'mt-6'} columns-2 gap-3 md:columns-3 lg:columns-4`}>
         {list.map((p, i) => (
-          <li key={p.src} className="mb-3 break-inside-avoid">
-            <button type="button" onClick={() => setOpen(i)} className="group block w-full overflow-hidden rounded-[10px] bg-cream" aria-label={`Enlarge: ${alt(p)}`}>
-              <Image src={p.src} alt={alt(p)} width={p.w} height={p.h} sizes="(min-width:1024px) 22vw, (min-width:768px) 30vw, 46vw" className="h-auto w-full transition duration-300 group-hover:scale-[1.02]" />
+          <li key={p.src} className={labels ? '' : 'mb-3 break-inside-avoid'}>
+            <button type="button" onClick={() => setOpen(i)} className={`group block w-full overflow-hidden rounded-[10px] ${labels ? 'bg-white' : 'bg-cream'}`} aria-label={`Enlarge: ${alt(p)}`}>
+              <Image src={p.src} alt={alt(p)} width={p.w} height={p.h} sizes="(min-width:1024px) 22vw, (min-width:768px) 30vw, 46vw" className={`w-full transition duration-300 group-hover:scale-[1.02] ${labels ? 'aspect-[4/5] object-contain' : 'h-auto'}`} />
             </button>
             {labels && <div className="mt-1.5 flex justify-around font-display text-xs font-bold uppercase tracking-wider text-muted" aria-hidden><span>Before</span><span>After</span></div>}
           </li>

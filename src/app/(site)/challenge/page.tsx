@@ -7,12 +7,19 @@ import { Countdown, StickyBookBar } from '@/components/ChallengeBits'
 import { ResultsGallery } from '@/components/ResultsGallery'
 import { Breadcrumbs, FaqList, JsonLd } from '@/components/ui'
 import { FAQ_CHALLENGE } from '@/data/faqs'
-import { RESULTS } from '@/data/results'
+import { RESULTS, type ResultPhoto } from '@/data/results'
 import { CHALLENGE_NAME, CHALLENGE_PLAN, CHALLENGE_PRICE, CHALLENGE_PRICE_EARLY, CHALLENGE_START, TESTIMONIALS } from '@/data/site'
 import { breadcrumbLd, faqLd, meta } from '@/lib/seo'
 
-const TWELVE_WEEK = ['02', '01', '17', '03', '07', '12', '04', '08'] // 8 biggest changes from Sam's 12 picks, all before-left/after-right (2 even rows of 4)
-const twelveWeek = TWELVE_WEEK.map((n) => RESULTS.find((r) => r.src.endsWith(`result-${n}.jpg`))!).filter(Boolean)
+// 12 week results: 5 of Sam's picks plus the 3 she sent separately (2 guys, 1 online client). Not on the Results page.
+const TWELVE_WEEK = ['01', '12', '03', '04', '08']
+const twelveWeek: ResultPhoto[] = [
+  { src: '/images/results/challenge-man-1.jpg', w: 1080, h: 1080, view: 'front', who: 'men', faceVisible: true },
+  ...TWELVE_WEEK.slice(0, 2).map((n) => RESULTS.find((r) => r.src.endsWith(`result-${n}.jpg`))!),
+  { src: '/images/results/challenge-man-2.jpg', w: 1080, h: 1080, view: 'front', who: 'men', faceVisible: true },
+  { src: '/images/results/challenge-woman-1.jpg', w: 1569, h: 1036, view: 'front', who: 'women' },
+  ...TWELVE_WEEK.slice(2).map((n) => RESULTS.find((r) => r.src.endsWith(`result-${n}.jpg`))!),
+]
 
 export const metadata = meta(`12-Week Online Fitness Challenge for Men & Women | ${CHALLENGE_NAME}`, `A 12-week online fitness challenge starting ${CHALLENGE_START}: training (gym or home), weekly lessons, nutrition coaching, form feedback and a private community. Coached by Samantha Joe, Maria and Krystal.`, '/challenge')
 
