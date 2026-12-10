@@ -8,7 +8,7 @@ const FILTERS = [{ k: 'all', l: 'All' }, { k: 'women', l: 'Women' }, { k: 'men',
 const alt = (p: ResultPhoto) => `Samantha Joe Fitness client before and after, ${p.view} view`
 
 /** Masonry gallery of before-and-after photos (no cropping, so both halves always show) with a Women/Men filter and a lightbox. */
-export function ResultsGallery({ photos, limit }: { photos: ResultPhoto[]; limit?: number }) {
+export function ResultsGallery({ photos, limit, labels }: { photos: ResultPhoto[]; limit?: number; labels?: boolean }) {
   const [filter, setFilter] = useState<'all' | 'women' | 'men'>('all')
   const [open, setOpen] = useState<number | null>(null)
   const list = photos.filter((p) => filter === 'all' || p.who === filter).slice(0, limit)
@@ -40,6 +40,7 @@ export function ResultsGallery({ photos, limit }: { photos: ResultPhoto[]; limit
             <button type="button" onClick={() => setOpen(i)} className="group block w-full overflow-hidden rounded-[10px] bg-cream" aria-label={`Enlarge: ${alt(p)}`}>
               <Image src={p.src} alt={alt(p)} width={p.w} height={p.h} sizes="(min-width:1024px) 22vw, (min-width:768px) 30vw, 46vw" className="h-auto w-full transition duration-300 group-hover:scale-[1.02]" />
             </button>
+            {labels && <div className="mt-1.5 flex justify-around font-display text-xs font-bold uppercase tracking-wider text-muted" aria-hidden><span>Before</span><span>After</span></div>}
           </li>
         ))}
       </ul>
