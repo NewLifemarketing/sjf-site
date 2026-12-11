@@ -37,9 +37,9 @@ export function pickHero(seed: string, avoid?: string) {
 // The homepage keeps the barbell photo; inner pages pass their own photo to PageHero.
 export const HERO_PHOTO = { src: '/images/sam-bar.jpg', pos: 'center 30%', alt: 'Samantha Joe, personal trainer in London, Ontario, smiling with a barbell at DeMelo Fitness' }
 
-export function PageHero({ eyebrow, title, intro, crumbs, photo = '/images/sam-portrait.jpg', photoPosition = 'center 15%', children }: { eyebrow?: string; title: string; intro?: string; crumbs?: Crumb[]; photo?: string; photoPosition?: string; seed?: string; avoid?: string; children?: React.ReactNode }) {
+export function PageHero({ eyebrow, title, intro, crumbs, photo = '/images/sam-portrait.jpg', photoPosition = 'center 15%', tall, children }: { eyebrow?: string; title: string; intro?: string; crumbs?: Crumb[]; photo?: string; photoPosition?: string; tall?: boolean; seed?: string; avoid?: string; children?: React.ReactNode }) {
   return (
-    <section className="on-dark relative -mt-[88px] flex min-h-[520px] items-end overflow-hidden bg-ink text-white sm:min-h-[580px]">
+    <section className={`on-dark relative -mt-[88px] flex min-h-[520px] items-end overflow-hidden bg-ink text-white sm:min-h-[580px] ${tall ? 'lg:min-h-[max(640px,40vw)]' : ''}`}>
       <Image src={photo} alt="" fill priority quality={90} sizes="100vw" className="object-cover" style={{ objectPosition: photoPosition }} />
       <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/35 to-black/20" aria-hidden />
       <div className="container-x relative pb-12 pt-32">
