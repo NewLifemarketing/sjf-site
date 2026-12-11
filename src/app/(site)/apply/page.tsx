@@ -8,7 +8,7 @@ export const metadata = meta('Apply for Coaching | Samantha Joe Fitness, London,
 export default function Apply() {
   return (
     <>
-      <PageHero photo="/images/sam-portrait.jpg" photoPosition="center 22%" tall eyebrow="Book a free call" title="Let’s build your game plan" intro="Tell Sam about your goal and why now. She will reach out for a free 15 to 30 minute game plan call (or a meeting at the gym if you’re local), then you choose a package." crumbs={[{ name: 'Apply' }]} />
+      <PageHero photo="/images/sam-portrait.jpg" focusY={0.27} eyebrow="Book a free call" title="Let’s build your game plan" intro="Tell Sam about your goal and why now. She will reach out for a free 15 to 30 minute game plan call (or a meeting at the gym if you’re local), then you choose a package." crumbs={[{ name: 'Apply' }]} />
       <section className="sec-panel"><div className="container-x grid gap-10 lg:grid-cols-[1.2fr_1fr]">
         <ApplyForm />
         <div className="prose-sjf">
