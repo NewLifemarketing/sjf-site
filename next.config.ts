@@ -1,9 +1,9 @@
 import type { NextConfig } from 'next'
 
-// GITHUB_PAGES=1 builds a static copy for review at newlifemarketing.github.io/sjf-site (see .github/workflows/pages.yml).
-// Normal builds (local, Vercel) are unchanged.
+// GITHUB_PAGES=1 builds the static site that GitHub Pages serves at www.samanthajoefitness.com (see .github/workflows/pages.yml).
+// Set PAGES_BASE_PATH (e.g. /sjf-site) only for a copy served from a sub-path.
 const pages = process.env.GITHUB_PAGES === '1'
-const basePath = pages ? '/sjf-site' : ''
+const basePath = pages ? (process.env.PAGES_BASE_PATH ?? '') : ''
 
 const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_BASE_PATH: basePath },

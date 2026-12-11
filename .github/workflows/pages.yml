@@ -1,9 +1,8 @@
-# Publishes a review copy of the site to GitHub Pages (newlifemarketing.github.io/sjf-site).
-# It is noindexed so it never competes with samanthajoefitness.com.
-name: GitHub Pages preview
+# Publishes the live site to GitHub Pages at www.samanthajoefitness.com (custom domain set by public/CNAME).
+name: GitHub Pages
 on:
   push:
-    branches: [main, redesign-live-look]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,7 +29,6 @@ jobs:
       - run: pnpm build
         env:
           GITHUB_PAGES: '1'
-          NOINDEX: '1'
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
