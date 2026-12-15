@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { NO_INDEX } from '@/lib/indexing'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
+import { MetaPixel } from '@/components/MetaPixel'
 import { BRAND, SITE_URL, TAGLINE } from '@/data/site'
 
 const display = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['500', '700', '800'], variable: '--font-jakarta' })
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-CA" className={`${display.variable} ${sans.variable}`}>
+      <head><MetaPixel /></head>
       <body>{children}</body>
     </html>
   )

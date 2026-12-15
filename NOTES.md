@@ -26,3 +26,6 @@ Client questionnaire (Google Doc "Samantha Joe Fitness | Website Questionnaire")
 12. Booking/payments: she wants one platform for booking, client tracking and Stripe payments. GHL (same as NewLife) can do it. Calendly is not used.
 13. Upgraded to Next 16.5.1 + React 19.3.1 on 2026-12-09 to clear the dev overlay security advisory (`next upgrade --agent=security` fails here because it uses npm; upgrade with `pnpm add next@<v> eslint-config-next@<v>` and update the versions in `pnpm-workspace.yaml` minimumReleaseAgeExclude).
 14. Not built (not in the brief): Free Resources/calculator, articles section, client login/community, YouTube. Add if wanted.
+
+## Meta tracking (2026-12-15)
+`src/components/MetaPixel.tsx`, loaded in the root layout: pixel 3397112167137860 ("Samantha Joe Fitness Pixel", ad account 239299157178145). Sends PageView on every page, Lead when the GHL form reports success, Contact on phone taps; live domain only. Keep the Facebook Pixel ID in the GHL form settings empty, or leads count twice.
